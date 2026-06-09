@@ -17,7 +17,7 @@
 - `scripts/generate-assets.mjs`：生成首屏和案例预览位图。
 - `public/assets`：静态图片资产目录。
 
-当前版本是纯静态站点，不依赖数据库、认证或服务端 API。后续可以平滑扩展案例详情页、MDX 内容、无头 CMS 或访客表单。
+当前版本是部署在 Vercel 上的 Next.js 应用，不依赖数据库、认证或服务端 API。后续可以平滑扩展案例详情页、MDX 内容、无头 CMS 或访客表单。
 
 ## 本地开发
 
@@ -35,7 +35,7 @@ npm run build
 npm start
 ```
 
-`npm run build` 会生成静态产物到 `out/`。
+`npm run build` 会生成 Next.js 生产构建；`npm start` 会通过 `next start` 预览该构建。
 
 ## 部署
 
@@ -43,16 +43,6 @@ npm start
 
 1. 推送到 GitHub。
 2. 在 Vercel 导入仓库。
-3. Build Command 使用 `npm run build`。
-4. Output Directory 使用 `out`。
-
-### Netlify
-
-仓库已包含 `netlify.toml`，导入仓库后使用默认配置即可：
-
-- Build command: `npm run build`
-- Publish directory: `out`
-
-### GitHub Pages
-
-仓库已包含 GitHub Actions 工作流。推送到 `main` 后，在仓库 Settings → Pages 中选择 GitHub Actions 作为部署来源。
+3. Framework Preset 使用 `Next.js`。
+4. Build Command 使用 `npm run build`。
+5. Output Directory 留空，让 Vercel 使用 Next.js 默认构建产物。

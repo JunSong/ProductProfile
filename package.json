@@ -6,10 +6,9 @@
     "assets": "node scripts/generate-assets.mjs",
     "dev": "npm run assets && next dev",
     "build": "npm run assets && next build",
-    "start": "npx serve out",
+    "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "export": "npm run build"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "framer-motion": "^12.40.0",
